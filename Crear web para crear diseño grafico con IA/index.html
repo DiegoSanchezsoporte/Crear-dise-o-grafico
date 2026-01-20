@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Design AI Studio</title>
+    <meta name="description" content="Crea diseños profesionales para redes sociales con inteligencia artificial. Editor tipo Canva ligero y potente.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/lib/index.min.js"></script>
+</head>
+<body class="dark-mode">
+
+    <!-- Login Section -->
+    <div id="login-screen" class="screen active">
+        <div class="glass-card login-card">
+            <div class="logo-container">
+                <div class="logo-icon">AI</div>
+                <h1>Marketing Design AI Studio</h1>
+            </div>
+            <p class="subtitle">Acceso exclusivo para administradores</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="•••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Entrar al Estudio</button>
+            </form>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-screen" class="screen">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="logo-small">AI</div>
+                <span class="brand-name">Design AI Studio</span>
+            </div>
+            <div class="nav-right">
+                <button id="logout-btn" class="btn-outline-sm">Salir</button>
+            </div>
+        </nav>
+
+        <main class="dashboard-content">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Mis Proyectos</h1>
+                    <p>Gestiona y crea nuevos diseños publicitarios</p>
+                </div>
+                <button id="new-design-btn" class="btn-primary">
+                    <span class="icon-plus">+</span> Nuevo Diseño
+                </button>
+            </header>
+
+            <div id="projects-grid" class="projects-grid">
+                <!-- Project cards will be injected here -->
+                <div class="empty-state">
+                    <p>No tienes diseños aún. ¡Crea el primero!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal: New Design -->
+    <div id="new-design-modal" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>Crear con IA Local</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="generator-form">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Formato de Diseño</label>
+                        <select id="design-type" required>
+                            <option value="post">Post Cuadrado (1080x1080)</option>
+                            <option value="flyer">Flyer Vertical (1080x1350)</option>
+                            <option value="story">Story (1080x1920)</option>
+                            <option value="business_card">Tarjeta (1050x600)</option>
+                            <option value="banner">Banner Web (1920x1080)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Rubro / Negocio</label>
+                        <select id="business-niche" required>
+                            <option value="barberia">Barbería</option>
+                            <option value="restaurante">Restaurante</option>
+                            <option value="gimnasio">Gimnasio</option>
+                            <option value="inmobiliaria">Inmobiliaria</option>
+                            <option value="salud">Salud / Clínica</option>
+                            <option value="educacion">Educación</option>
+                            <option value="eventos">Eventos</option>
+                            <option value="retail">Tienda / Retail</option>
+                            <option value="beauty">Belleza / Estética</option>
+                            <option value="tech">Servicios Técnicos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Describe tu diseño (Prompt)</label>
+                    <textarea id="design-prompt" placeholder="Ej: Flyer para barbería, estilo moderno, negro y dorado, promo 2x1 en corte y barba..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Estilo Visual</label>
+                        <select id="visual-style">
+                            <option value="minimalist">Minimalista</option>
+                            <option value="modern">Moderno</option>
+                            <option value="corporate">Corporativo</option>
+                            <option value="vintage">Vintage</option>
+                            <option value="neon">Neón / Gamer</option>
+                            <option value="elegant">Elegante</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Plantilla Sugerida</label>
+                        <select id="template-suggested">
+                            <option value="random">Sugerencia Automática</option>
+                            <option value="clean">Limpia y Clara</option>
+                            <option value="impact">Alto Impacto</option>
+                            <option value="minimal">Minimal Profundo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary full-width" id="generate-btn">
+                    <span class="sparkle">✨</span> Generar Diseño con IA
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Editor Section -->
+    <div id="editor-screen" class="screen">
+        <header class="editor-nav">
+            <div class="editor-nav-left">
+                <button id="back-to-dash" class="btn-icon">←</button>
+                <input type="text" id="project-title" value="Sin título">
+            </div>
+            <div class="editor-nav-center">
+                <div class="zoom-controls">
+                    <button id="zoom-out">-</button>
+                    <span id="zoom-level">100%</span>
+                    <button id="zoom-in">+</button>
+                </div>
+            </div>
+            <div class="editor-nav-right">
+                <button id="export-json" class="btn-outline-sm">Backup JSON</button>
+                <div class="dropdown">
+                    <button class="btn-primary" id="export-btn">Exportar ↓</button>
+                    <div class="dropdown-content">
+                        <button id="download-png-2x">PNG (2x HD)</button>
+                        <button id="download-png-4x">PNG (4x Ultra HD)</button>
+                        <button id="download-jpg-2x">JPG (2x HD)</button>
+                    </div>
+                </div>
+                <button id="save-project" class="btn-success">Guardar</button>
+            </div>
+        </header>
+
+        <div class="editor-container">
+            <!-- Left Side: Layers & Assets -->
+            <aside class="editor-sidebar left-sidebar">
+                <div class="sidebar-tabs">
+                    <button class="tab-btn active" data-tab="layers">Capas</button>
+                    <button class="tab-btn" data-tab="elements">Elementos</button>
+                    <button class="tab-btn" data-tab="uploads">Subir</button>
+                </div>
+                <div class="tab-content" id="sidebar-layers">
+                    <div id="layers-list" class="layers-list">
+                        <!-- Layers injected here -->
+                    </div>
+                </div>
+                <div class="tab-content hidden" id="sidebar-elements">
+                    <div class="elements-grid">
+                        <button class="add-el" data-type="text">Texto</button>
+                        <button class="add-el" data-type="rect">Cuadrado</button>
+                        <button class="add-el" data-type="circle">Círculo</button>
+                        <div class="sticker-header">Iconos / Stickers</div>
+                        <div id="stickers-list" class="stickers-list">
+                            <!-- SVG Stickers here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content hidden" id="sidebar-uploads">
+                    <div class="upload-zone" id="drop-zone">
+                        <input type="file" id="file-input" hidden accept="image/*">
+                        <p>Arrastra tu logo o foto aquí</p>
+                        <button class="btn-outline-sm" onclick="document.getElementById('file-input').click()">Buscar Archivo</button>
+                    </div>
+                    <div id="uploads-gallery" class="uploads-gallery"></div>
+                </div>
+            </aside>
+
+            <!-- Center: Canvas Area -->
+            <main class="canvas-area" id="canvas-area">
+                <div id="canvas-wrapper">
+                    <div id="design-canvas">
+                        <!-- Design elements injected here -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Side: Properties -->
+            <aside class="editor-sidebar right-sidebar">
+                <h3>Propiedades</h3>
+                <div id="no-selection-msg">Selecciona un elemento para editar</div>
+                <div id="properties-panel" class="hidden">
+                    <!-- Text Props -->
+                    <div class="prop-group text-only">
+                        <label>Contenido</label>
+                        <textarea id="prop-text-content"></textarea>
+                    </div>
+                    <!-- Color/Style Props -->
+                    <div class="prop-row">
+                        <div class="prop-group">
+                            <label>Color</label>
+                            <input type="color" id="prop-color">
+                        </div>
+                        <div class="prop-group">
+                            <label>Opacidad</label>
+                            <input type="range" id="prop-opacity" min="0" max="1" step="0.1">
+                        </div>
+                    </div>
+                    <!-- Position/Size -->
+                    <div class="prop-row">
+                        <div class="prop-group">
+                            <label>X</label>
+                            <input type="number" id="prop-x">
+                        </div>
+                        <div class="prop-group">
+                            <label>Y</label>
+                            <input type="number" id="prop-y">
+                        </div>
+                    </div>
+                    <div class="prop-row">
+                        <div class="prop-group">
+                            <label>Ancho</label>
+                            <input type="number" id="prop-w">
+                        </div>
+                        <div class="prop-group">
+                            <label>Alto</label>
+                            <input type="number" id="prop-h">
+                        </div>
+                    </div>
+                    <!-- Typography -->
+                    <div class="prop-group text-only">
+                        <label>Fuente</label>
+                        <select id="prop-font">
+                            <option value="Inter">Inter</option>
+                            <option value="Outfit">Outfit</option>
+                            <option value="Arial">Arial</option>
+                            <option value="serif">Serif</option>
+                        </select>
+                    </div>
+                    <div class="prop-row text-only">
+                        <div class="prop-group">
+                            <label>Tamaño</label>
+                            <input type="number" id="prop-font-size">
+                        </div>
+                        <div class="prop-group">
+                            <label>Peso</label>
+                            <select id="prop-font-weight">
+                                <option value="400">Regular</option>
+                                <option value="600">SemiBold</option>
+                                <option value="800">Bold</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Extra -->
+                    <div class="prop-group shape-only">
+                        <label>Borde Radio</label>
+                        <input type="number" id="prop-radius">
+                    </div>
+                    <!-- Actions -->
+                    <div class="prop-actions">
+                        <button id="prop-to-front">Traer al frente</button>
+                        <button id="prop-to-back">Enviar atrás</button>
+                        <button id="prop-duplicate" class="btn-outline-sm">Duplicar</button>
+                        <button id="prop-delete" class="btn-danger">Eliminar</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/templates.js"></script>
+    <script src="assets/js/generator.js"></script>
+    <script src="assets/js/editor.js"></script>
+    <script src="assets/js/export.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
